@@ -1,16 +1,7 @@
-.DS_Store
 __pycache__/
-*.pyc
-.env
-.venv/
-.idea/
-.vscode/
-
-# dbt artifacts
-dbt/target/
+venv/
 target/
-dbt_packages/
-packages.yml
-
-# local profile (do NOT commit credentials)
-profiles.yml
+dbt_modules/
+*.pyc
+/.env
+/.pytest_cache

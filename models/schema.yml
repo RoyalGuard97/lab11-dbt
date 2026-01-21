@@ -3,35 +3,40 @@ version: 2
 sources:
   - name: public
     schema: public
+    description: "Datos crudos cargados desde el sistema de punto de venta (POS)."
     tables:
       - name: raw_customers
+        description: "Tabla de clientes sin procesar, tal como se registra en la app."
       - name: raw_sales
+        description: "Tabla de transacciones de ventas sin procesar."
 
 models:
   - name: stg_customers
-    description: "Tabla limpia y estandarizada de clientes de FrutiFresh."
+    description: "Modelo de Staging: Limpia y estandariza la tabla de clientes. Cada fila representa un cliente único. Los clientes con IDs duplicados o status inválidos han sido filtrados en esta etapa (aunque la prueba los detectará en el origen)."
     tags: ['staging', 'clientes']
     columns:
       - name: id_cliente
-        description: "El identificador único para un cliente."
+        description: "La clave primaria (PK) del cliente."
         tests:
           - unique
           - not_null
       - name: status_cliente
-        description: "El estado actual del cliente en el programa de lealtad."
+        description: "El estado actual del cliente. Valores permitidos: ['activo', 'inactivo', 'potencial']."
         tests:
           - accepted_values:
               values: ['activo', 'inactivo', 'potencial']
 
   - name: stg_sales
-    description: "Tabla limpia de transacciones de ventas."
+    description: "Modelo de Staging: Limpia la tabla de ventas. Filtra ventas que no tienen un cliente válido."
     tags: ['staging', 'ventas']
     columns:
       - name: id_transaccion
+        description: "La clave primaria (PK) de la transacción."
         tests:
           - unique
           - not_null
       - name: id_cliente
+        description: "La clave foránea (FK) que se relaciona con stg_customers.id_cliente."
         tests:
           - not_null
           - relationships:

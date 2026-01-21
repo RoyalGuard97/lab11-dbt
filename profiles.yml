@@ -1,0 +1,12 @@
+proyecto_andesharvest:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      threads: 1
+      host: postgres_db
+      port: 5432
+      user: dbt_user
+      password: dbt_pass
+      database: frutifresh
+      schema: public
