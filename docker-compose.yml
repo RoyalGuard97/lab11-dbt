@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  postgres_db:
+    image: postgres:15.15-trixie
+    container_name: dbt-postgres
+    environment:
+      - POSTGRES_USER=dbt_user
+      - POSTGRES_PASSWORD=dbt_password
+      - POSTGRES_DB=dbt_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  dbt:
+    image: ghcr.io/dbt-labs/dbt-postgres:1.5.0
+    container_name: dbt-container
+    volumes:
+      - .:/usr/app
+      - ./profiles.yml:/root/.dbt/profiles.yml:ro
+    environment:
+      - DBT_PROFILES_DIR=/usr/app
+    command: ["--version"] # Comando inicial solo para verificar que funciona
+    depends_on:
+      - postgres_db
+
+volumes:
+  postgres_data:

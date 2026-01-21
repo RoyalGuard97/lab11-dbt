@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: public
+    schema: public
+    tables:
+      - name: raw_customers
+      - name: raw_sales
+
+models:
+  - name: stg_customers
+    description: "Tabla limpia y estandarizada de clientes de FrutiFresh."
+    tags: ['staging', 'clientes']
+    columns:
+      - name: id_cliente
+        description: "El identificador único para un cliente."
+        tests:
+          - unique
+          - not_null
+      - name: status_cliente
+        description: "El estado actual del cliente en el programa de lealtad."
+        tests:
+          - accepted_values:
+              values: ['activo', 'inactivo', 'potencial']
+
+  - name: stg_sales
+    description: "Tabla limpia de transacciones de ventas."
+    tags: ['staging', 'ventas']
+    columns:
+      - name: id_transaccion
+        tests:
+          - unique
+          - not_null
+      - name: id_cliente
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: id_cliente
